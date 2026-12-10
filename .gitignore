@@ -1,0 +1,117 @@
+
+# ==============================
+# Build directories
+# ==============================
+build/
+bin/
+dist/
+out/
+vendor/
+
+# ==============================
+# Go compiled binaries
+# ==============================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.a
+*.o
+
+# ==============================
+# Go workspace
+# ==============================
+go.work.sum
+
+# ==============================
+# Go coverage and profiling
+# ==============================
+coverage/
+coverage.out
+coverage.html
+*.prof
+*.profdata
+*.coverprofile
+
+# ==============================
+# Go test and debug
+# ==============================
+*.test
+*.pprof
+*.trace
+*.heap
+*.cpu
+*.mem
+*.log
+
+# ==============================
+# IDE / Editors
+# ==============================
+.vscode/
+.idea/
+*.iml
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ==============================
+# GoLand
+# ==============================
+.idea/
+*.iws
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# ==============================
+# OS generated files
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Cache
+# ==============================
+.cache/
+tmp/
+```
+ 
+### Recommended Go project structure
+
+```text
+my-go-project/
+├── .gitignore
+├── go.mod
+├── go.sum
+├── README.md
+├── cmd/
+│   └── server/
+│       └── main.go
+├── internal/
+│   ├── controllers/
+│   ├── services/
+│   └── repositories/
+├── pkg/
+├── configs/
+├── migrations/
+├── api/
+└── build/               # Git ignored
+```
+
+### Important notes
+
+- **Keep tracked:** `go.mod`, `go.sum`, `go.work`, source files, tests, and configuration files.
+- **Vendor directory:** Remove `vendor/` from `.gitignore` if you intentionally commit vendored dependencies.
+- **Go workspace:** Keep `go.work` tracked when sharing a multi-module workspace. `go.work.sum` can also be tracked when needed; it is not inherently a generated artifact that must be ignored.
+
+**Recommendation:** Go projects work very well with Go Modules + Makefile + VS Code or Lite XL.
